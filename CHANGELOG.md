@@ -9,6 +9,7 @@ Lessons from a gate run with many mutation-sweep rounds. Seven new rows in the l
 - **Measurements and idle limits:** an unattended measurement checks its run length against every idle or timeout setting of the thing measured and logs the idle time with each result; a run whose idle time passed one of them is invalid (HANDOFF step 1 test plan and "Review gate", `design-reviewer` readiness lens, `/autodeliver:loop` quiet slot, `delivery-reviewer`, Reviewer prompt).
 - **Confirm-only check at the cap:** when only test gaps are left (no product change and correct evidence), the cap decision options include a narrow confirm-only check of the last findings, which only the owner may choose; the full proof still runs, and the result is not a PASS (`/autodeliver:loop`). Cloud routines are unchanged: there the Worker takes a capped PR over and never waits on the owner.
 - **Rows only:** a timing check starts its clock at the event it bounds; a restore check re-reads after the system has stopped reacting.
+- **Rows only:** a change that adds calls on the sending side checks every receiver-side cap those counts feed into, preferring a cap on the sender; a second call loop gets its guard lines (budget, pacing) pinned by count or behaviour, not only by a whole-file hash.
 - **Existing projects:** copy the changed parts of HANDOFF ("Phase workflow" steps 1 and 3, and "Review gate") into your own HANDOFF, update routines 1, 2 and 3 from the templates, and re-copy the `delivery-reviewer`, `delivery-fixer` and `design-reviewer` agents.
 
 ## 0.11.0 (2026-11-27)
