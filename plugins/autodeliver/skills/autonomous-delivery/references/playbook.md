@@ -648,6 +648,8 @@ See `templates/staging/`.
 | A value computed at a call site, which no pure test could reach, kept mutants alive through two gate rounds. | When a call-site value cannot be pinned by a pure test, remove the need for it (refuse the state that needs it) instead of adding a test-only seam. |
 | A race-fix test harness gave one worker a fresh cache and the other the shared one, so only one of the two first-run orders was ever exercised. | When a fix depends on start order or first-run state, the harness can give each worker its own fresh state, and the evidence names which orders actually ran. |
 | A measurement that needed the machine untouched for many minutes ran third in a desktop slot and was voided when the owner used the machine. | A run that needs the machine untouched gets an explicit hands-off window from the owner, runs first in the slot, and its start is announced. |
+| Tests pinning a status text by a list of required terms let one unpinned word through per review round (a status word, then a figure, then the name of what was measured), so the gate ran to its round cap. | When a document claim must hold word for word (a gate status, a precondition), pin it with the exact text from the start, with a failure message that shows where the text differs; term lists are for loose wording only. |
+| A runbook paraphrased a product log line's consequence and added a claim the code did not support. | A runbook line that quotes product output takes the words from the code's own constant and is pinned to that constant by a test, so a change on either side fails. |
 
 ## 11. Cost and quality controls
 
