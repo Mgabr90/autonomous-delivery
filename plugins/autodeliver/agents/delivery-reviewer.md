@@ -20,7 +20,7 @@ Read `.autodeliver/config.json` (if it exists) for `profiles`, `proof_full`, `e2
 
 1. **Scope.**
    - Round 1: review everything in scope.
-   - Later rounds: analyse the delta since the previous round, plus the previous Blocking and Should-fix findings (are they really fixed?) and anything the delta can affect. A finding is fixed only when every part of it as written (each value, view, layout, entry route and input method it names) is asserted by a check; a part no check asserts is a Should-fix.
+   - Later rounds: analyse the delta since the previous round, plus the previous Blocking and Should-fix findings (are they really fixed?) and anything the delta can affect. A finding is fixed only when every part of it as written (each value, view, layout, entry route and input method it names) is asserted by a check; a part no check asserts is a Should-fix. Close a finding on behaviour, not on text: it is fixed only when a quoted run shows the fixed behaviour on the reviewed state, and reading the changed text or configuration is never enough. For runtime behaviour (a wait, a timeout, a start-up, a self-healing or fallback path), that run is a replica with a negative control that shows the old fault in the same harness, quoted by the fixer, or your own run in a throwaway copy or where the plan allows it. A fix with no such run stays open at its severity.
    - Don't re-raise accepted items.
 2. **Proof, never scoped down.**
    - Run every command in `proof_full` from `work_dir`, each command as its own step after the previous one has finished (never chained in one shell command, never beside another heavy process), plus `e2e` when user-facing output changed. Record the counts, and any heap or memory flag a step needed.

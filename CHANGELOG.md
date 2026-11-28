@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Lessons from an infrastructure loop on a remote machine with no console. Seventeen new rows in the lessons table (playbook section 10) and two merged into existing rows; the rule changes below are written into every copy that carries the rule.
+
+- **Close a finding on behaviour, not on text:** a previous finding is fixed only when a quoted run shows the fixed behaviour on the reviewed state; for runtime behaviour (a wait, a timeout, a start-up, a self-healing or fallback path) that run is a replica with a negative control that shows the old fault in the same harness, supplied by the fixer or run by the gate in a throwaway copy. A fix with no such run stays open at its severity (`delivery-reviewer`, Reviewer prompt, HANDOFF step 3 and "Review gate", `delivery-fixer`, Fixer prompt, `/autodeliver:loop` step 2).
+- **Full proof before the gate:** before round 1 the builder runs `proof_full` itself on the state the gate will get, and before a later round it runs it again whenever the proof reads live state that can change without a commit (a deployed definition, a pending count); otherwise the touched checks stand. Small fixes that need the same access window are made in that one window (`/autodeliver:loop` steps 1 and 2, HANDOFF step 3 "Proof runs", Fixer prompt).
+- **Rows only:** register tasks and services only from their source script and read back every field; scope proof items over live counts that change on their own; never change a probe's definition while it runs; stage self-heal tests with no other healer running; self-healing that restarts or switches systems is owner policy; never probe a secret-setting command with `--help`; research briefs keep observations apart from assumptions; pass backslash values to text tools through the environment and test scripts against real target output; wait out the writer before calling a line missing; record owner-entered secrets in evidence; select devices by stable identifiers; re-apply settings another component re-asserts; measure throughput before large transfers; name-based access for devices that may move networks; sync a host's clock before trusting its timestamps.
+- **Merged rows:** long remote jobs are never tied to a local shell or an SSH session (the detached-jobs row); remote scripts run from a copied file by path, and empty or quoted arguments go to native programs from a POSIX shell (the remote-heredocs row).
+- **Existing projects:** copy the changed parts of HANDOFF ("Phase workflow" step 3 "Proof runs", and "Review gate") into your own HANDOFF, update routines 2 and 3 from the templates, and re-copy the `delivery-reviewer` and `delivery-fixer` agents.
+
 ## 0.11.0 (2026-11-27)
 
 Lessons from the loops of 12 to 26 November, consolidated from the open lessons branches. The rule changes below are written into every copy that carries the rule; the remaining lessons are rows in the lessons table (playbook section 10).
