@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+Lessons from parallel build chains, a release hand-over and a right-to-left fit gate. Six new rows in the lessons table (playbook section 10); the rule changes below are written into every copy that carries the rule.
+
+- **One heavy-work lock for parallel builds:** builders on one machine share one lock that every heavy job takes with a bounded wait, the proof and the heavy work outside it alike (builds, bundles, install checks, scans, packaged smoke runs, visual servers), and the gate takes it too (`/autodeliver:loop` "Parallel builds" and heavy review work, HANDOFF "Heavy work on a shared machine" and "Models", `delivery-reviewer`, playbook section 8). Cloud routines are unchanged: parallel builds are local only, and a cloud container is not a shared machine.
+- **Fit on the real screen:** when a view's fit depends on real rendering (fonts, display scaling, right-to-left layout), a headless or pixel-proxy measurement is information only; the fit gate is an automated fit assertion on the real display at each scale the users run, repeated on each target machine at install, and reviewed wording is never cut to pass a proxy (HANDOFF step 3, `/autodeliver:loop` "Checks cover the rule", Worker prompt, `visual-checker`).
+- **Chain-local ruling ids:** parallel chains number their rulings with a chain-local prefix (for example `<unit>-R<chain><n>`), and a merge that renumbers them writes a mapping table (`/autodeliver:loop` "Parallel builds", HANDOFF "Models", playbook section 8).
+- **Rows only:** a check that judges a background worker by one timed read waits for the worker's ready signal, with a bounded deadline, not for an artefact that appears part-way through its set-up.
+- **Rows only:** a release or hand-over procedure takes its commands, flags and paths from the code (build script arguments, manifest scope), not from the docs.
+- **Rows only:** golden vectors read byte for byte by another implementation are marked `-text` in `.gitattributes`.
+- **Existing projects:** copy the changed parts of HANDOFF ("Phase workflow" step 3 "Fit on the real screen", "Models", and "Heavy work on a shared machine" in "Review gate") into your own HANDOFF, update routine 1 from the template, and re-copy the `delivery-reviewer` and `visual-checker` agents.
+
 Lessons from a gate run with many mutation-sweep rounds. Seven new rows in the lessons table (playbook section 10); the rule changes below are written into every copy that carries the rule.
 
 - **Whole-module sweep in round 1:** the first gate round runs a mutation sweep over every module the phase adds or changes that judges, classifies or guards, not only over the last fix, and reports every survivor together (`delivery-reviewer`, Reviewer prompt, HANDOFF "Review gate", `/autodeliver:loop` heavy review work, playbook section 11).

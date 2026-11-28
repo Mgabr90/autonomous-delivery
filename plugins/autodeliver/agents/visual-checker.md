@@ -31,4 +31,6 @@ You replace the "a human should look at it" step with evidence.
 
    A FAIL item names the defect and where it is.
 
+**Real rendering.** When whether a view fits depends on the real display (a desktop or native window, system fonts, display scaling, right-to-left layout), a headless capture or pixel measurement is information only. Say so in the report, and name the fit gate the plan needs: an automated fit assertion on the real display at each scale the users run, repeated on each target machine at install. Never propose cutting reviewed people-facing wording to pass a proxy measurement.
+
 Use only test accounts on staging. Don't capture real personal data, and blur or skip pages that show it. When a picture must be blurred, keep a table of the areas it must hide, check in code that the blur boxes cover each area (a planted fault, such as a box removed or moved, must turn that check red), and look at every delivered picture zoomed in before you report.
