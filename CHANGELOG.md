@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-Lessons from parallel build chains, a release hand-over and a right-to-left fit gate. Six new rows in the lessons table (playbook section 10); the rule changes below are written into every copy that carries the rule.
+Lessons from parallel build chains, a release hand-over, a right-to-left fit gate and a document close-out. Eight new rows in the lessons table (playbook section 10); the rule changes below are written into every copy that carries the rule.
+
+- **Verbatim plan text is checked against the code:** document text the plan gives word for word that describes behaviour (a README or runbook line about the program's output or its order) gets the same behaviour test or check against the code as any people-facing sentence (HANDOFF step 1 test plan, `design-reviewer` readiness lens).
+- **Rows only:** a test that pins a status or gate line in a document holds in every state the document will pass through (an item open and the same item closed), proven in the same commit by a simulated close-out.
 
 - **One heavy-work lock for parallel builds:** builders on one machine share one lock that every heavy job takes with a bounded wait, the proof and the heavy work outside it alike (builds, bundles, install checks, scans, packaged smoke runs, visual servers), and the gate takes it too (`/autodeliver:loop` "Parallel builds" and heavy review work, HANDOFF "Heavy work on a shared machine" and "Models", `delivery-reviewer`, playbook section 8). Cloud routines are unchanged: parallel builds are local only, and a cloud container is not a shared machine.
 - **Fit on the real screen:** when a view's fit depends on real rendering (fonts, display scaling, right-to-left layout), a headless or pixel-proxy measurement is information only; the fit gate is an automated fit assertion on the real display at each scale the users run, repeated on each target machine at install, and reviewed wording is never cut to pass a proxy (HANDOFF step 3, `/autodeliver:loop` "Checks cover the rule", Worker prompt, `visual-checker`).
@@ -10,7 +13,7 @@ Lessons from parallel build chains, a release hand-over and a right-to-left fit 
 - **Rows only:** a check that judges a background worker by one timed read waits for the worker's ready signal, with a bounded deadline, not for an artefact that appears part-way through its set-up.
 - **Rows only:** a release or hand-over procedure takes its commands, flags and paths from the code (build script arguments, manifest scope), not from the docs.
 - **Rows only:** golden vectors read byte for byte by another implementation are marked `-text` in `.gitattributes`.
-- **Existing projects:** copy the changed parts of HANDOFF ("Phase workflow" step 3 "Fit on the real screen", "Models", and "Heavy work on a shared machine" in "Review gate") into your own HANDOFF, update routine 1 from the template, and re-copy the `delivery-reviewer` and `visual-checker` agents.
+- **Existing projects:** copy the changed parts of HANDOFF ("Phase workflow" step 1 test plan, step 3 "Fit on the real screen", "Models", and "Heavy work on a shared machine" in "Review gate") into your own HANDOFF, update routine 1 from the template, and re-copy the `delivery-reviewer`, `design-reviewer` and `visual-checker` agents.
 
 Lessons from a gate run with many mutation-sweep rounds. Seven new rows in the lessons table (playbook section 10); the rule changes below are written into every copy that carries the rule.
 
