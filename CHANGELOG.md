@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Desktop evidence gate corrected:** a capture of a window's own pixels is gated on its content (visible and not minimized, the capture call succeeded, the image matches the expected pixel profile), not on z-order, because focus-steal prevention keeps a window opened by a background process behind the foreground window; whether it was in front, and what covered it, is recorded as information only. The hit-testable covering window stays, as the test that a covered window still captures correctly (`visual-checker`, the desktop-evidence row in playbook section 10).
+
 Lessons from four more build and gate loops and from desktop evidence slots. Sixteen new rows in the lessons table (playbook section 10) and three merged into existing rows; the rule changes below are written into every copy that carries the rule.
 
 - **A permission block is not routed around:** when the permission system blocks an agent's command, the main session never runs it itself, through another agent or in a reshaped form; it records the block and re-plans or puts the step to the owner, and only the owner's own chat message is a go; an unattended run moves the step to its own roadmap row and goes on, never adding it to the hard-limit gates (HANDOFF "Autonomy charter", `/autodeliver:loop`, Worker prompt).
@@ -11,7 +13,7 @@ Lessons from four more build and gate loops and from desktop evidence slots. Six
 - **A shared check is tested on each path:** when two paths share a check's terms, the test plan has a case per term on each path (HANDOFF step 1 test plan, `design-reviewer` readiness lens).
 - **A generated mutation chain for the builder:** besides the plan's named mutants, the builder's chain forces every guard in the modules the gate sweeps in round 1, and runs again after a refactor or simplify pass that moves guards (HANDOFF step 3 "Proof runs", `/autodeliver:loop` "Proof runs", Worker prompt).
 - **Mutation-copy hygiene:** mutants run in a scratch clone with its own dependency install (a junction counts as a link), reset after each mutant that can write files and checked clean, with the reset run only inside that clone (HANDOFF step 3 "Proof runs", `/autodeliver:loop` "Proof runs", `delivery-reviewer`, Worker and Reviewer prompts).
-- **Desktop evidence:** capture a window's own pixels, never a screen rectangle, after asserting in code that the target window is under the captured points; a covering test window is a hit-testable top-level window (`visual-checker`).
+- **Desktop evidence:** capture a window's own pixels, never a screen rectangle, gated on the capture's content (see the correction above); a covering test window is a hit-testable top-level window (`visual-checker`).
 - **Rows only:** pick a row by identity, never by a timestamp that can tie, and move the clock between the calls of a "set once" check.
 - **Rows only:** boundary tests put a record's other timestamps across the boundary; folder rules are tested with relative and `..` paths.
 - **Rows only:** every guard gets its own broken fixture, not one per rule id; each size limit is tested at the limit and one byte over, including limits read before parsing.
