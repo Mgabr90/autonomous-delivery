@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+Lessons from a bilingual build loop that ended in a post-merge review. Seven new rows in the lessons table (playbook section 10) and three sharpened rows; the rule change below is written into every copy that carries the rule.
+
+- **Every value of an enumerated guard term:** when a guard term tests an enumerated setting and treats several of its values alike, the test plan has a case for each value on the guarded side, not one value standing for the rest (HANDOFF step 1 test plan, `design-reviewer` readiness lens).
+- **Rows only:** a byte-for-byte "no change" oracle renders the odd inputs (missing, empty, wrong type, unknown code) through the base and the change; right-to-left layouts use logical CSS properties or a style per direction; a check that normalises its text normalises its patterns the same way, with a planted case per pattern.
+- **Rows only:** a reason computed in more than one function is pinned in each; an import direction followed at a merge is checked against what the packaged build ships; a copy mutant must really make a new object.
+- **Sharpened rows:** agent-written evidence is in a file limit's scanned set (the file-set row); inputs handed to a checker are rendered from the head under review (the file-state row); exact tuple, list and dictionary pins are found by grep before the full proof after a change or a merge (the positional-assertion row).
+- **Existing projects:** copy the changed "Phase workflow" step 1 test plan into your own HANDOFF and re-copy the `design-reviewer` agent.
+
 Lessons from an overnight run of capture builds and gates (six rows in the lessons table, playbook section 10; two rule changes written into every copy that carries the rule).
 
 - **Build steps count like checks:** each build or setup step in a proof records its exit status; a non-zero exit or a traceback anywhere in the log fails the proof, and a proof run on another host deletes the copied result log first and reads the run's own exit status (HANDOFF step 3 "Proof runs", `/autodeliver:loop` "Proof runs", `delivery-reviewer`, Reviewer prompt).
