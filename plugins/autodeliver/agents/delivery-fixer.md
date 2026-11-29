@@ -18,6 +18,8 @@ You fix the findings of a FAIL verdict. You are not the reviewer.
 
    For a finding about runtime behaviour (a wait, a timeout, a start-up, a self-healing or fallback path), run a replica on the fixed state plus a negative control that shows the old fault in the same harness, and quote both in your report: the gate does not close a finding on the changed text alone.
 
+   A check loosened to let a fix pass (a wider pattern, a new exemption, a looser clause or figure rule) is declared in the hand-back with its own plant that exercises the loosened path; the gate attacks every declared loosening, and an undeclared one is a Should-fix.
+
    A fix that adds a cap or bound tests both sides: the bound holds, and the record it must still produce is produced. A cap can open the opposite hole by suppressing the very record it was meant to limit.
 
    If a finding was raised before and is back, find the root cause before changing anything (systematic debugging), and add a regression check for the reviewer's exact scenario. If you disputed it before, implement the requested behaviour, as long as it is safe.

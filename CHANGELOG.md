@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Lessons from an overnight run of capture builds and gates (six rows in the lessons table, playbook section 10; two rule changes written into every copy that carries the rule).
+
+- **Build steps count like checks:** each build or setup step in a proof records its exit status; a non-zero exit or a traceback anywhere in the log fails the proof, and a proof run on another host deletes the copied result log first and reads the run's own exit status (HANDOFF step 3 "Proof runs", `/autodeliver:loop` "Proof runs", `delivery-reviewer`, Reviewer prompt).
+- **Declared check loosening:** a check loosened to let a fix pass is declared with its own plant; the gate attacks it, and an undeclared one is a Should-fix (HANDOFF "Review gate", `delivery-fixer`, Fixer prompt, `delivery-reviewer`, Reviewer prompt).
+- **Rows only:** remote proof verdict guards; briefs name siblings' latest review findings; check the input has signal before a model derives text from it; an independent third pass for model-derived evidence.
+
 - **Desktop evidence gate corrected:** a capture of a window's own pixels is gated on its content (visible and not minimized, the capture call succeeded, the image matches the expected pixel profile), not on z-order, because focus-steal prevention keeps a window opened by a background process behind the foreground window; whether it was in front, and what covered it, is recorded as information only. The hit-testable covering window stays, as the test that a covered window still captures correctly (`visual-checker`, the desktop-evidence row in playbook section 10).
 
 Lessons from four more build and gate loops and from desktop evidence slots. Sixteen new rows in the lessons table (playbook section 10) and three merged into existing rows; the rule changes below are written into every copy that carries the rule.
