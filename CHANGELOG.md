@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+Lessons from four more build and gate loops and from desktop evidence slots. Sixteen new rows in the lessons table (playbook section 10) and three merged into existing rows; the rule changes below are written into every copy that carries the rule.
+
+- **A permission block is not routed around:** when the permission system blocks an agent's command, the main session never runs it itself, through another agent or in a reshaped form; it records the block and re-plans or puts the step to the owner, and only the owner's own chat message is a go; an unattended run lists the step as a gate or roadmap row and goes on (HANDOFF "Autonomy charter", `/autodeliver:loop`, Worker prompt).
+- **Automating an owner-only step:** after the owner's go, a ruling records the original values and the restore steps; each change is verified by an independent read, then restored and verified again (HANDOFF "Hard-limit gates", `/autodeliver:loop`).
+- **Suggested wording is a claim:** wording a reviewer suggests, including text proposed for closing a finding, is checked against the code and the plan's rules for records before it is written (HANDOFF "Review gate", `/autodeliver:loop` step 4, `delivery-fixer`, Fixer prompt).
+- **Flaky catches don't count:** a mutant caught only by a test known to flake counts as survived until rerun with that test deselected (HANDOFF "Review gate", `delivery-reviewer`, Reviewer prompt).
+- **A shared check is tested on each path:** when two paths share a check's terms, the test plan has a case per term on each path (HANDOFF step 1 test plan, `design-reviewer` readiness lens).
+- **A generated mutation chain for the builder:** besides the plan's named mutants, the builder's chain forces every guard in the modules the gate sweeps in round 1, and runs again after a refactor or simplify pass that moves guards (HANDOFF step 3 "Proof runs", `/autodeliver:loop` "Proof runs", Worker prompt).
+- **Mutation-copy hygiene:** mutants run in a scratch clone with its own dependency install (a junction counts as a link), reset after each mutant that can write files and checked clean, with the reset run only inside that clone (HANDOFF step 3 "Proof runs", `/autodeliver:loop` "Proof runs", `delivery-reviewer`, Worker and Reviewer prompts).
+- **Desktop evidence:** capture a window's own pixels, never a screen rectangle, after asserting in code that the target window is under the captured points; a covering test window is a hit-testable top-level window (`visual-checker`).
+- **Rows only:** pick a row by identity, never by a timestamp that can tie, and move the clock between the calls of a "set once" check.
+- **Rows only:** boundary tests put a record's other timestamps across the boundary; folder rules are tested with relative and `..` paths.
+- **Rows only:** every guard gets its own broken fixture, not one per rule id; each size limit is tested at the limit and one byte over, including limits read before parsing.
+- **Rows only:** a sentence about a rule on an input that several commands share names the command that enforces it.
+- **Rows only:** testing an extracted helper does not cover its call site; plant the "old behaviour back" mutant there.
+- **Rows only:** a brief's test bullet is checked against the code's own acceptance rule before a test is written from it.
+- **Rows only:** records are checked sentence by sentence for what a reader can infer with data available elsewhere.
+- **Merged rows:** a check of a background worker with no public ready signal retries only the "not yet" answers within a bounded time (the ready-signal row); the gate's and the builder's mutation copies have their own install (the own-install row); a mutant caught only by a flaky test is not caught (the flaky-suite row).
+- **Existing projects:** copy the changed parts of HANDOFF ("Autonomy charter", "Phase workflow" step 1 test plan and step 3 "Proof runs", "Review gate", "Hard-limit gates") into your own HANDOFF, update routines 1, 2 and 3 from the templates, and re-copy the `delivery-reviewer`, `delivery-fixer`, `design-reviewer` and `visual-checker` agents.
+
 Lessons from parallel build chains, a release hand-over, a right-to-left fit gate and a document close-out. Eight new rows in the lessons table (playbook section 10); the rule changes below are written into every copy that carries the rule.
 
 - **Verbatim plan text is checked against the code:** document text the plan gives word for word that describes behaviour (a README or runbook line about the program's output or its order) gets the same behaviour test or check against the code as any people-facing sentence (HANDOFF step 1 test plan, `design-reviewer` readiness lens).

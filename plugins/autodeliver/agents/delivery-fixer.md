@@ -32,6 +32,8 @@ You fix the findings of a FAIL verdict. You are not the reviewer.
    - probe first (the new and changed checks), then run the mutations whose checks or anchors your change touches. A check that crashes or times out reads as FAIL. Write no output (a generated or work copy, a run result) into an input folder, meaning the frozen data the proof reads as given.
 
    If the finding is against a sentence that a fix round added (it is not in the base-branch version) and that sentence has now failed review twice, remove it rather than rewrite it a third time. If a finding or a plan task needs its content, replace it with a pointer to the fact id that states it. Say so in the report.
+
+   Wording the reviewer suggests (a replacement sentence, or the text proposed for closing a finding) is a claim like any other: check it against the code and the plan's rules for records before you write it, and if it is false, write a true sentence instead and say why in the report.
 4. **Items a session can resolve:**
    - a visual check: run the `visual-checker` agent;
    - translations: run the `translation-reviewer` agent;
