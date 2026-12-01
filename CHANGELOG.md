@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Lessons table: probe prompt changes as a rate against the old prompt; labels from the person's action; replays list lost actions too; recording fakes for "not called"; scope labels in model references; account for every rule when replacing rule text.
 - Lessons table: pin the whole changed sentence (and the comment or source record a fix touched) before a wording finding counts as fixed.
 
 ## 0.11.0 (2026-11-27)
