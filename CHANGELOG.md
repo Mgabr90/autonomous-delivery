@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+Lessons from a diagram-and-document loop stopped by the no-progress guard after three gate rounds. Six new rows in the lessons table (playbook section 10); rows only, no rule text changed.
+
+- **Rows only:** a check of a drawing reads what the renderer draws and its mutant is rendered and diffed; the design review asks how many independent drawings of one model the work makes; a check added in a fix round gets a plant per decision term in that round; the plan sizes the gate's checker sweep and the owner hears the expected time; a fix note names the measured value it produced; the owner hears as soon as a deliverable can be viewed.
+
 Lessons from a data-deliverable loop (a workbook built from source files, three gate rounds). Five new rows in the lessons table (playbook section 10); rows only, no rule text changed.
 
 - **Rows only:** every how-to instruction in a deliverable is exercised by the proof, one check per method named; values no source states are labelled inferred or cite a source; the reviewer brief lists every source the build used, chat messages included; every dimension the request names is modelled even before its data arrives; a proof that edits a document step by step reads each result before the next edit.
