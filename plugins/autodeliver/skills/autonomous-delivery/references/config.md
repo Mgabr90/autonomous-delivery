@@ -103,7 +103,7 @@
 }
 ```
 
-Merge rule: `build.external` takes effect only when the user-level file has it, also for a project with no `.autodeliver/config.json` (the defaults path). A project's config may only narrow it: `attempts`, `max_wait_min` and `max_job_min` take the smaller of the two values, `poll_s` the larger, and a project `fits` adds to the user-level one (a task must match both); or the project switches it off with `"build": {"external": null}`. `skill`, `transport_push_ok` and `record` in a project config are ignored (logged once). `private` lives only in the project config.
+Merge rule: `build.external` takes effect only when the user-level file has it, also for a project with no `.autodeliver/config.json` (the defaults path). A project's config may only narrow it: `attempts`, `max_wait_min`, `max_job_min` and `poll_s` take the smaller of the two values (a field the user-level file omits counts as its default; `poll_s` never below 10), and a project `fits` adds to the user-level one (a task must match both); or the project switches it off with `"build": {"external": null}`. `skill`, `transport_push_ok` and `record` in a project config are ignored (logged once). `private` lives only in the project config.
 
 ## Corrections record
 
