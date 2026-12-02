@@ -84,9 +84,39 @@
 | `merge.pending_after_min` | Minutes a PASS head may stay open before the Worker and `doctor` flag it (default 20; about 180 with the hourly merge pipeline, about 30 with the 10-minute server timer) |
 | `second_opinion` | Optional reviewer from another model vendor: `{"command": "<CLI that reads a prompt on stdin and prints findings>", "timeout_s": 600}`, for example a read-only, non-interactive Codex or Gemini CLI call. The gate verifies each item itself; a failure never blocks a verdict. In cloud mode the CLI and its key must be installed in the environment |
 | `loop.fail_review_cap` | Cloud FAIL reviews per PR before the Worker takes over (default 10) |
-| `models` | `strong`: the model for building, reviewing, fixing and security, and the lowest tier that work is handed to (Opus when unset). `mid`: the usage inspector only. `plan` (optional, `models.plan`): name fragments of planning-tier models (default `["fable", "mythos"]`). A local session whose model id contains one of them plans and checks, and hands the build and the fixes to the strong tier (playbook section 11); if `strong` itself matches `plan`, hand-overs use Opus. Cloud routines use `strong` and `mid` only |
+| `models` | `strong`: the model for design review, reviewing, fixing, simplify, checks, fact checks and security, and the lowest tier that work is handed to (Opus when unset); for building too, unless the owner set `build.external` (below), whose builder may build the tasks that fit. `mid`: the usage inspector only. `plan` (optional, `models.plan`): name fragments of planning-tier models (default `["fable", "mythos"]`). A local session whose model id contains one of them plans and checks, and hands the build and the fixes to the strong tier (playbook section 11); if `strong` itself matches `plan`, hand-overs use Opus. Cloud routines use `strong` and `mid` only |
 | `token_log` | **On by default.** The plugin hook appends token usage per role and round to `token_log_path` (CSV, git-ignored). Set it to `false` to turn it off. It only runs in projects that have this config. |
 | `routines` | Filled in by init in cloud mode; used by `status` and `doctor`. On Azure DevOps the routine ids are also needed by the service-hook script and the `FIXER_ROUTINE_ID` environment variable |
+| `build.external` | Optional, **local mode only** (cloud routines ignore it); it takes effect only from the user-level file (below). An external builder for round-0 building; `/autodeliver:loop` "External builder" has the steps. `skill`: the skill that dispatches one build, reports its status, cancels it and returns the result (mechanics only; it never states caps or counts). `fits`: one line, or a pointer to the skill's section that lists what fits. `transport_push_ok` (default `false`): `true` is the owner's standing go for pushes to the builder's temporary repos, never to the project's own remote; pull requests and merges stay gated. `attempts` (default 2), `max_wait_min` (30), `max_job_min` (45), `poll_s` (60): attempts per task, the slot-wait cap, the run cap and the poll interval. `record`: the folder for the corrections record ("Corrections record" below); unset = no record. Unset block = today's behaviour exactly. Only building goes to the builder: design review, reviewing, fixing, simplify, checks, fact checks and security stay on the strong tier |
+| `private` | Optional, project config only (default `false`). `true` marks a project whose code must not be recorded: its corrections record keeps four keys only, and its tasks go to the `build.external` builder only through the skill's private transport ("Corrections record" below) |
+
+**User-level file.** `/autodeliver:loop` also reads `~/.autodeliver/config.json` (outside every repo, never committed; the owner writes it), for settings that must not enter a project's repo. Today it holds only `build.external`:
+
+```json
+{
+  "build": { "external": {
+    "skill": "<skill that dispatches one build, reports status, cancels and returns the result>",
+    "fits": "<one line, or a pointer to the skill's section that lists what fits>",
+    "transport_push_ok": false,
+    "attempts": 2, "max_wait_min": 30, "max_job_min": 45, "poll_s": 60,
+    "record": "<folder for the corrections record; unset = no record>" } }
+}
+```
+
+Merge rule: `build.external` takes effect only when the user-level file has it, also for a project with no `.autodeliver/config.json` (the defaults path). A project's config may only narrow it: override `fits`, `attempts`, `max_wait_min`, `max_job_min` or `poll_s`, or switch it off with `"build": {"external": null}`. `skill`, `transport_push_ok` and `record` in a project config are ignored (logged once). `private` lives only in the project config.
+
+## Corrections record
+
+When `build.external.record` is set, `/autodeliver:loop` writes one folder per external build attempt when the attempt ends ("External builder" step 9), so the builder's work and its QC can be measured later. The loop session is the one writer. `<record>` below is the configured folder; `<base>` is the task's check commit, the tip of its scratch branch.
+
+- **Folder:** `<record>/<job-id>/`; an attempt with no job id (a dispatch error) uses `noid-<UTC yyyymmddThhmmssZ>`.
+- **`meta.json`** (a project that is not private): `job_id` str, `attempt` int, `task` str, `repo` str (the folder name only), `base_commit` str, `check_cmd` str, `agent` str, `model` str, `duration_s` int or null (`job_id`, `base_commit`, `agent`, `model` and `duration_s` are copied from the builder's result), `check_passed` bool or null (this session's QC run), `verdict` str (the ledger verdict, "External builder" step 7), `qc_reasons` [str], `landed_commit` str or null, `landed_by` `"external"`, `"strong"` or null, `started` and `ended` ISO-8601, `files` {file name: author}, `redacted` [field names], `dropped` [file names], `private` false.
+- **Authors** (per file, in `files`): `box` (the external builder's output), `claude` (anything a Claude session wrote, including briefs, QC reasons, the step-0 checks, and any file with content a Claude session changed), `human`, `tool` (command output), `unknown`.
+- **Files:** `brief.md` (`claude`); `attempt.diff` (`git diff -U0 <base>...refs/external/<job-id>`, `box`; absent when the job produced no commit); `landed.diff` (in the task's last attempt folder only, when the landed code differs from that attempt; `claude` if any of it came from a Claude session, else its source); `check.txt` (this session's QC run: the command, its exit code and the last 200 lines; `tool`).
+- **Private** (`"private": true` in the project config): `meta.json` with exactly `job_id`, `ended`, `verdict`, `private: true`; no other file.
+- **Secrets:** before writing, each file except `meta.json` is checked against the pattern below, and a hit drops the file (listed in `dropped`). `meta.json` is checked per string field, and a hit replaces that field with `"[redacted]"` (listed in `redacted`). The pattern, case-insensitive:
+  `(api[_-]?key|secret|token|passw(or)?d|bearer\s+\S{8,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{20,}|gh[ousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9-]{20,}|xox[abp]-[A-Za-z0-9-]{10,})`
+- **Accepted residuals** (by precondition): a project without `private: true`, including client or employer code, is recorded in full; any project built externally, private or not, is copied to the builder's disk for the job and may stay recoverable there after the builder deletes it.
 
 ## Template placeholders
 
