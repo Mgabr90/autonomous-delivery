@@ -19,7 +19,7 @@ The strong tier is the floor for that work. Handing building or fixing from a pl
 ## Sources
 
 - **The token log** (on by default): `.autodeliver/token_log.csv`, with one row per role and round.
-- **The loop ledgers** (`paths.ledgers`, or `.autodeliver/loop-log.md`): with `build.external` set, `/autodeliver:loop` writes one line per external build attempt (task, job id, attempt, verdict, QC reasons; the task's last line adds the landed commit and `landed_by`). Count them per task and verdict; an external build has no token row of its own.
+- **The loop ledgers** (`paths.ledgers`, or `.autodeliver/loop-log.md`): with `build.external` set, `/autodeliver:loop` writes one line per external build attempt (task, job id, attempt, verdict, QC reasons; the landed commit and `landed_by` go on the task's last attempt line, or after a fallback on a line of their own; the task's check line and a fallback's landed line are not attempts). Count the attempt lines per task and verdict; an external build has no token row of its own.
 - **Local transcripts:** `~/.claude/projects/<project>/*.jsonl`, and subagents under `<session>/subagents/agent-*.jsonl`. Each assistant line has `message.usage` with `input_tokens`, `output_tokens`, `cache_read_input_tokens` and `cache_creation_input_tokens`, plus `message.model` and `timestamp`. Aggregate with a short script, and print numbers only, never message text.
 - **Cloud mode:** RemoteTrigger `list_runs` and `get_run_log` (load the tool with ToolSearch `select:RemoteTrigger`), read-only. GitHub PR markers (`<PFX>-REVIEW`, `<PFX>-FIXER`, `<PFX>-RETRY`) give rounds, duplicates and open-to-merge time.
 

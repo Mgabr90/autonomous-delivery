@@ -21,7 +21,7 @@ The strong tier is the floor for that work. Handing building or fixing from a pl
 
 The automation: the routines listed in `.autodeliver/config.json` (`routines`), with their triggers and models.
 
-1. **DATA.** Discover your tools (ToolSearch for 'Claude_Code_Remote', 'session', 'routine', 'trigger') and use them read-only for runs, early exits, turns, durations, rate-limit rejections, autocompact events and context sizes. Say what was exposed. From the ledgers, take the external build lines a local loop writes when `build.external` is set (one per attempt: task, job id, attempt, verdict, QC reasons; the task's last line adds `landed_by`); this routine never builds externally, and an external build has no token row of its own. From the host (`{{HOST_DOC}}`) take:
+1. **DATA.** Discover your tools (ToolSearch for 'Claude_Code_Remote', 'session', 'routine', 'trigger') and use them read-only for runs, early exits, turns, durations, rate-limit rejections, autocompact events and context sizes. Say what was exposed. From the ledgers, take the external build lines a local loop writes when `build.external` is set (one per attempt: task, job id, attempt, verdict, QC reasons; the landed commit and `landed_by` go on the task's last attempt line, or after a fallback on a line of their own; the task's check line and a fallback's landed line are not attempts); this routine never builds externally, and an external build has no token row of its own. From the host (`{{HOST_DOC}}`) take:
    - PRs in the window;
    - `{{PFX}}-REVIEW` (verdict and round), `{{PFX}}-FIXER` and `{{PFX}}-RETRY` comments;
    - pushes on `{{BRANCH_PREFIX}}*`: docs-only, ledger-only, formatting-only, and pushes within 5 minutes of each other;
