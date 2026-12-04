@@ -127,3 +127,11 @@ Rules that were missing or unclear: none in the loop itself. The local loop had 
 ### Earlier nits, first plan (round 1)
 
 Nits taken: version file now checked by doctor; "Measure it" sentence; done-when lines; dedupe rule in step 3; local Node check dropped.
+
+## Loop: optional external builder (0.12.0), started 2026-12-02
+
+Model tier: strong. The plan, the design-review reports and the owner-specific proof live outside this public repo; only generic text is committed here.
+
+- Design review: two rounds with all four lenses and one owner-approved extra round (critic, readiness). The checks step drew a Blocking in rounds 2 and 3 and was restructured by ruling, not patched a third time: each external task's check is committed on its own scratch branch just before dispatch, and the build branch receives it only together with a passing implementation.
+- Build: `/autodeliver:loop` "External builder" (round 0 steps 0-10, the user-level config and its merge rule, the ways in), the floor wording in every copy that states who builds, the `build.external` and `private` rows and the "Corrections record" section in `references/config.md`, CHANGELOG and both manifests at 0.12.0. The reviewer and fixer agents, routines 2 and 3 and HANDOFF "Review gate" are unchanged. Not pushed.
+- Open before the gate: the builder-side smoke run (status signal, real attempts, records) runs in a booked window after this commit.
