@@ -2,8 +2,25 @@
 
 ## Unreleased
 
+Lessons from an infrastructure loop on a shared server that passed its gate in round 4 of 4, one round spent on a run cut short. Thirteen new rows in the lessons table (playbook section 10) and one sharpened row; the rule changes below are written into every copy that carries the rule.
+
+- **Reserved window for a gate run:** when the proof needs a shared or live machine kept idle, the window is sized to the whole proof list before the gate is dispatched; the gate runs the not-yet-run and riskiest items first, a run cut short marks every proof item run or not run and cannot PASS, and a result carried from an earlier round counts only on an unchanged state (same sha, same installed manifest), declared with the state it ran on; any narrower scope is an owner ruling (`/autodeliver:loop`, HANDOFF "Review gate", `delivery-reviewer`, Reviewer prompt).
+- **Staged files on another host:** files staged onto a remote host are normalised to LF and checked there before the run (`bash -n`, or sha256 against the LF source); a script staged but not run counts as not run (`/autodeliver:loop` "Proof runs", HANDOFF step 3, `delivery-reviewer`, Reviewer prompt; sharpened remote-proof row).
+- **Proof scripts' exit status and abort paths:** a proof script's exit status is its verdict; a script that changes live state restores exactly what it found on every exit path; the gate forces each abort path once and a path that leaves state it did not find is a Should-fix (HANDOFF step 3 and "Review gate", `/autodeliver:loop` "Proof runs", `delivery-reviewer`, Reviewer prompt).
+- **Rows only:** a busy guard sees only what it watches, so idle is confirmed by observation and hand-off messages; memory lines measured after warm-up and drills re-checked after a capacity change; a mutant counts only once shown in effect; no secret in any command argument; protective settings move only in the protective direction; links in a copy made for sharing resolve inside it; clean-ups refuse an empty variable path; unit-started paths tested through the unit; a shared front end checked after each restart and covered by monitoring; log checks anchor on the record type; recovery claims drilled with the real failure.
+- **Existing projects:** copy the changed "Phase workflow" step 3 "Proof runs" and "Review gate" sections into your own HANDOFF, and re-copy the `delivery-reviewer` agent and the Reviewer routine prompt.
+
+Lessons from a diagram-and-document loop stopped by the no-progress guard after three gate rounds. Six new rows in the lessons table (playbook section 10); rows only, no rule text changed.
+
+- **Rows only:** a check of a drawing reads what the renderer draws and its mutant is rendered and diffed; the design review asks how many independent drawings of one model the work makes; a check added in a fix round gets a plant per decision term in that round; the plan sizes the gate's checker sweep and the owner hears the expected time; a fix note names the measured value it produced; the owner hears as soon as a deliverable can be viewed.
+
+Lessons from a data-deliverable loop (a workbook built from source files, three gate rounds). Five new rows in the lessons table (playbook section 10); rows only, no rule text changed.
+
+- **Rows only:** every how-to instruction in a deliverable is exercised by the proof, one check per method named; values no source states are labelled inferred or cite a source; the reviewer brief lists every source the build used, chat messages included; every dimension the request names is modelled even before its data arrives; a proof that edits a document step by step reads each result before the next edit.
+
 - Lessons table: probe prompt changes as a rate against the old prompt; labels from the person's action; replays list lost actions too; recording fakes for "not called"; scope labels in model references; account for every rule when replacing rule text.
 - Lessons table: pin the whole changed sentence (and the comment or source record a fix touched) before a wording finding counts as fixed.
+
 Lessons from a bilingual build loop that ended in a post-merge review. Seven new rows in the lessons table (playbook section 10) and three sharpened rows; the rule change below is written into every copy that carries the rule.
 
 - **Every value of an enumerated guard term:** when a guard term tests an enumerated setting and treats several of its values alike, the test plan has a case for each value on the guarded side, not one value standing for the rest (HANDOFF step 1 test plan, `design-reviewer` readiness lens).
