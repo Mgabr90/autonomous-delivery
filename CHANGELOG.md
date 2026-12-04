@@ -18,6 +18,9 @@ Lessons from a data-deliverable loop (a workbook built from source files, three 
 
 - **Rows only:** every how-to instruction in a deliverable is exercised by the proof, one check per method named; values no source states are labelled inferred or cite a source; the reviewer brief lists every source the build used, chat messages included; every dimension the request names is modelled even before its data arrives; a proof that edits a document step by step reads each result before the next edit.
 
+- Lessons table: probe prompt changes as a rate against the old prompt; labels from the person's action; replays list lost actions too; recording fakes for "not called"; scope labels in model references; account for every rule when replacing rule text.
+- Lessons table: pin the whole changed sentence (and the comment or source record a fix touched) before a wording finding counts as fixed.
+
 Lessons from a bilingual build loop that ended in a post-merge review. Seven new rows in the lessons table (playbook section 10) and three sharpened rows; the rule change below is written into every copy that carries the rule.
 
 - **Every value of an enumerated guard term:** when a guard term tests an enumerated setting and treats several of its values alike, the test plan has a case for each value on the guarded side, not one value standing for the rest (HANDOFF step 1 test plan, `design-reviewer` readiness lens).
