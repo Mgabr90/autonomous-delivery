@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Lessons table: probe prompt changes as a rate against the old prompt; labels from the person's action; replays list lost actions too; recording fakes for "not called"; scope labels in model references; account for every rule when replacing rule text.
+- Lessons table: pin the whole changed sentence (and the comment or source record a fix touched) before a wording finding counts as fixed.
 Lessons from a bilingual build loop that ended in a post-merge review. Seven new rows in the lessons table (playbook section 10) and three sharpened rows; the rule change below is written into every copy that carries the rule.
 
 - **Every value of an enumerated guard term:** when a guard term tests an enumerated setting and treats several of its values alike, the test plan has a case for each value on the guarded side, not one value standing for the rest (HANDOFF step 1 test plan, `design-reviewer` readiness lens).
