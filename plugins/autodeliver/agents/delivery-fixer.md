@@ -16,6 +16,10 @@ You fix the findings of a FAIL verdict. You are not the reviewer.
 
    For a finding in a test or its oracle, run the planted case the finding names as its closing check (a reintroduced bug, or a case just outside an accepted residual), in a throwaway copy that is never committed, and show the test fails on it; quote the result. An edit to the test is not enough on its own.
 
+   For a finding about runtime behaviour (a wait, a timeout, a start-up, a self-healing or fallback path), run a replica on the fixed state plus a negative control that shows the old fault in the same harness, and quote both in your report: the gate does not close a finding on the changed text alone.
+
+   A check loosened to let a fix pass (a wider pattern, a new exemption, a looser clause or figure rule) is declared in the hand-back with its own plant that exercises the loosened path; the gate attacks every declared loosening, and an undeclared one is a Should-fix.
+
    A fix that adds a cap or bound tests both sides: the bound holds, and the record it must still produce is produced. A cap can open the opposite hole by suppressing the very record it was meant to limit.
 
    If a finding was raised before and is back, find the root cause before changing anything (systematic debugging), and add a regression check for the reviewer's exact scenario. If you disputed it before, implement the requested behaviour, as long as it is safe.
@@ -26,9 +30,12 @@ You fix the findings of a FAIL verdict. You are not the reviewer.
    - exercise behaviour, not presence: open the control, read what it shows, return focus. Reach each state by every path the work offers (for a page: resize, hash change, its own back link, the browser's Back), and assert side effects such as a history push or replace;
    - show each check red with one mutation per distinct way the rule can break (another value, view, entry route, width or input method), not one mutation per finding. Run one mutation or proof run at a time; compare the work files' hashes before and after, so no mutation is left in place;
    - take expected values from the source data or a hand-written table, never from the artefact or field under test;
+   - make sure no test passes by accident: a fake in a pure test checks the arguments it receives (a mutant that replaces an argument with `None` lives when the fake ignores it); a test that expects a failure exception (for example `pytest.fail`) catches the base exception class and checks the type, so a skip can't pass through it and exit 0; when a skip can make a pass look green (an environment precondition, such as an idle or a locked session), a test that should run fails instead of skipping when the precondition is missing. Only tests that need a person may skip, and they skip with a reason;
    - probe first (the new and changed checks), then run the mutations whose checks or anchors your change touches. A check that crashes or times out reads as FAIL. Write no output (a generated or work copy, a run result) into an input folder, meaning the frozen data the proof reads as given.
 
    If the finding is against a sentence that a fix round added (it is not in the base-branch version) and that sentence has now failed review twice, remove it rather than rewrite it a third time. If a finding or a plan task needs its content, replace it with a pointer to the fact id that states it. Say so in the report.
+
+   Wording the reviewer suggests (a replacement sentence, or the text proposed for closing a finding) is a claim like any other: check it against the code and the plan's rules for records before you write it, and if it is false, write a true sentence instead and say why in the report.
 4. **Items a session can resolve:**
    - a visual check: run the `visual-checker` agent;
    - translations: run the `translation-reviewer` agent;
