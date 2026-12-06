@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+Lessons (2026-12-06) from a small fix that an external builder built and that needed a Linux run to pass the gate. These are four new rows in the lessons table (playbook section 10); no rule text changed.
+
+- **Rows only:**
+  - A brief for changing a shared helper names every way it is called (strict mode, inside or outside a capture, success and failure). The checks written first cover each of those ways, and QC reads every caller.
+  - Tests of a secret on disk check the file's mode and its directory's mode, a fresh directory on each call, and removal after a failure. They run under a permissive umask.
+  - A stand-in for a system tool answers like the real tool for each argument.
+  - A check that only another platform can decide makes the verdict conditional on a booked run of the exact sha, with an agreed account and verbatim output. Each mutant proves it applied ("NOT APPLIED" otherwise).
+
 Lessons (2026-12-05, later) from the gate rounds that followed the owner-edit lessons below: six new rows in the lessons table (playbook section 10) and two sharpened rows (foreign-save, inferred values).
 
 - **Owner-editable outputs, guard and ports:** the foreign-save guard lives in the command that overwrites the file, not only in an operator's routine, reads a manifest that command writes itself and is tested on temp files with a planted foreign save; an owner edit ported into the generator is pinned in the checker in the same change, with hand-written values; a guard with no such test, or a ported owner edit that no check pins, is a Should-fix (HANDOFF step 3 "Owner-editable outputs" and "Review gate", `/autodeliver:loop` "Proof runs", Worker prompt, `delivery-fixer`, Fixer prompt, `delivery-reviewer`, Reviewer prompt).
