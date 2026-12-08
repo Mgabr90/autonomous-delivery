@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Lessons (2026-12-08) from a gate that failed a round on a plan task's missing record and on an untested call-site argument. Two new rows in the lessons table (playbook section 10); no rule text changed.
+
+- **Rows only:**
+  - Results of plan tasks done outside the build (dry runs, probes, live checks) are committed to the round log before the gate.
+  - A new argument at a wiring call site gets a test through the real entry point that only that argument satisfies, with named call-site mutants.
+
 Lessons (2026-12-06) from a small fix that an external builder built and that needed a Linux run to pass the gate. These are four new rows in the lessons table (playbook section 10); no rule text changed.
 
 - **Rows only:**
