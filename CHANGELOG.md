@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Lessons (2026-12-08) from a briefing pack that an independent gate checked against an owner's specification: three new rows in the lessons table (playbook section 10), covering spec deviations as owner decisions, numeric conventions taken from the reference implementation, and naming every place a payload is stored. Rows only; no rule text changed.
+
 Lessons (2026-12-08) from a gate that failed a round on a plan task's missing record and on an untested call-site argument. Two new rows in the lessons table (playbook section 10); no rule text changed.
 
 - **Rows only:**
