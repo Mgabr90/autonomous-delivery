@@ -8,6 +8,8 @@ Lessons (2026-12-11) from a schedule-only change: two new rows in the lessons ta
   - A new schedule's name is checked against every prefix and exact name match in the pipeline, with tests on the exclusions.
   - On a single shared agent a timed job starts just early enough for its measured setup, never long before its slot.
 
+Lessons (2026-12-10) from a scheduled-mail attachment carrying customer data, built with two design rounds and two gate rounds. Four new rows in the lessons table (playbook section 10): readers of personal data (including stored copies) settled by the owner before the design review, one case per guard term, live-check scripts kept out of the proof's worktree, and faster later gate rounds on tests-only deltas. Rows only; no rule text changed.
+
 Lessons (2026-12-08) from a gate that failed a round on a plan task's missing record and on an untested call-site argument. Two new rows in the lessons table (playbook section 10); no rule text changed.
 
 - **Rows only:**
