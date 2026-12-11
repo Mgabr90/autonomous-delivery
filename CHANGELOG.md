@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Lessons (2026-12-11) from a schedule-only change: two new rows in the lessons table (playbook section 10); no rule text changed.
+
+- **Rows only:**
+  - A new schedule's name is checked against every prefix and exact name match in the pipeline, with tests on the exclusions.
+  - On a single shared agent a timed job starts just early enough for its measured setup, never long before its slot.
+
 Lessons (2026-12-08) from a gate that failed a round on a plan task's missing record and on an untested call-site argument. Two new rows in the lessons table (playbook section 10); no rule text changed.
 
 - **Rows only:**
