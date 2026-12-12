@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Lessons (2026-12-12) from a video remade in a second animation engine, matched frame by frame to the original: nine new rows in the lessons table (playbook section 10) on local checks beside whole-frame similarity, explicit interpolation and per-frame time remaps, keeping opacity wrappers as one group, regenerating evidence from the final artefact, freezing scope during a gate round, calibrating image-equality thresholds, placement assertions in generators, line lists with a final newline, and per-layer-kind engine smoke tests. Rows only; no rule text changed.
+
 Lessons (2026-12-11) from a schedule-only change: two new rows in the lessons table (playbook section 10); no rule text changed.
 
 - **Rows only:**
