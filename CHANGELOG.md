@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Lessons (2026-12-30) from a third-party script added to web pages, with one failed gate round: two new rows in the lessons table (playbook section 10) and two strengthened rows (timing checks, guard terms).
+
+- **Timing checks have a negative control:** a timing check starts its clock at the event it bounds, not at the user action before it; it drives activity that really triggers the behaviour; and a negative control in the same harness (the stop removed, or the behaviour delayed past the bound) turns it red. The gate runs the control, and a timing check without one is a Should-fix (HANDOFF step 3 and "Review gate", `/autodeliver:loop`, Worker prompt, `delivery-fixer`, Fixer prompt, `delivery-reviewer`, Reviewer prompt).
+- **What a third party receives is proved on its decoded payload:** a claim that a third party does not receive something is tested on its captured, decoded outgoing payloads, with planted values searched in every field, metadata included (URLs, host and resource lists, referrers, headers), and shown red once with one let through (HANDOFF step 1 test plan and "Review gate", readiness lens, `delivery-reviewer`, Reviewer prompt).
+- **Sibling sections are swept when a document section changes:** when the plan changes a section that states purposes, recipients, retention or rights, its task list reads every other section stating the same kind of fact and removes contradictions; the gate reads them too (HANDOFF step 1 test plan and "Review gate", readiness lens, `delivery-reviewer`, Reviewer prompt).
+- **Row only:** guard inputs that a component builds come from a pure helper with a case per term; a browser proof that runs only the allowed side cannot catch a guard forced open (strengthened guard-terms row).
+
 Lessons (2026-12-11) from a schedule-only change: two new rows in the lessons table (playbook section 10); no rule text changed.
 
 - **Rows only:**
