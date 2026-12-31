@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+Lessons (2026-12-31) from a legal-text fix and a production-only limit on tracking scripts, with one failed gate round: two new rows in the lessons table (playbook section 10) and one strengthened row (sibling sections).
+
+- **Every copy of a promise and every statement of a limit:** the sibling-section sweep also reads every people-facing string, in any file or locale, that makes a promise about the same thing as a changed one (form microcopy, consent and marketing copy, emails, a purpose table), and, for a new clause that exempts a case from a limit, every other sentence of the document that applies that limit; a disagreement, or a sentence the exception does not reach, is a Should-fix. The fixer does the same for a fix that rewords a promise or adds an exception (HANDOFF step 1 test plan, "Review gate" and "Re-read the promises", readiness lens, `delivery-reviewer`, Reviewer prompt, `delivery-fixer`, Fixer prompt; strengthened sibling-sections row).
+- **Where it may run:** a limit on where something runs (production host only) is enforced in every layer that can load it, the code and any configuration hosted outside the repo (a tag-manager container, a remote flag service); host checks are exact string comparisons, not a regular expression inside generated or inline script, and are tested on the script as served against look-alike hosts; the limit is proved both ways. Configuration published outside the repo gets a preview or staging test before it goes live and a two-way check after the publish, judged only once every fetch returns the new version; the reviewer never publishes (HANDOFF step 1 test plan and "Review gate", readiness lens, `delivery-reviewer`, Reviewer prompt; two new rows).
+- **Existing projects:** copy the changed HANDOFF step 1 test plan bullets, "Review gate" and "Re-read the promises" into your own HANDOFF, and re-copy the `design-reviewer`, `delivery-reviewer` and `delivery-fixer` agents and the Reviewer and Fixer routine prompts.
+
+Lessons (2026-12-30) from a third-party script added to web pages, with one failed gate round: two new rows in the lessons table (playbook section 10) and two strengthened rows (timing checks, guard terms).
+
+- **Timing checks have a negative control:** a timing check starts its clock at the event it bounds, not at the user action before it; it drives activity that really triggers the behaviour; and a negative control in the same harness (the stop removed, or the behaviour delayed past the bound) turns it red. The gate runs the control, and a timing check without one is a Should-fix (HANDOFF step 3 and "Review gate", `/autodeliver:loop`, Worker prompt, `delivery-fixer`, Fixer prompt, `delivery-reviewer`, Reviewer prompt).
+- **What a third party receives is proved on its decoded payload:** a claim that a third party does not receive something is tested on its captured, decoded outgoing payloads, with planted values searched in every field, metadata included (URLs, host and resource lists, referrers, headers), and shown red once with one let through (HANDOFF step 1 test plan and "Review gate", readiness lens, `delivery-reviewer`, Reviewer prompt).
+- **Sibling sections are swept when a document section changes:** when the plan changes a section that states purposes, recipients, retention or rights, its task list reads every other section stating the same kind of fact and removes contradictions; the gate reads them too (HANDOFF step 1 test plan and "Review gate", readiness lens, `delivery-reviewer`, Reviewer prompt).
+- **Row only:** guard inputs that a component builds come from a pure helper with a case per term; a browser proof that runs only the allowed side cannot catch a guard forced open (strengthened guard-terms row).
+
 Lessons (2026-12-11) from a schedule-only change: two new rows in the lessons table (playbook section 10); no rule text changed.
 
 - **Rows only:**
